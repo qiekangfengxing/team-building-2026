@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>“牛马手艺人”2026 年度团建电子邀请卡</title>
+  <style>
+    :root {
+      --paper: #fbf8f1;
+      --paper-soft: #f3ede0;
+      --ink: #243133;
+      --ink-muted: #5a6b6e;
+      --lake: #1f5f61;
+      --lake-soft: #e6f0ef;
+      --sun: #c87b39;
+      --sun-soft: #f9efe4;
+      --line: rgba(31, 95, 97, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(160deg, #e8efe9 0%, #f4ede1 50%, #e4ecec 100%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding: 28px 14px 48px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 560px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar button {
+      appearance: none;
+      border: 1px solid rgba(31, 95, 97, 0.25);
+      background: rgba(251, 248, 241, 0.9);
+      color: var(--lake);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .toolbar button:hover {
+      background: var(--lake);
+      color: #fff;
+    }
+
+    .toolbar button.primary {
+      background: var(--lake);
+      color: #fff;
+      border-color: var(--lake);
+    }
+
+    .toolbar button.primary:hover {
+      background: #17494b;
+    }
+
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: 0 22px 55px rgba(27, 61, 63, 0.12), 0 2px 8px rgba(27, 61, 63, 0.06);
+      border: 1px solid rgba(31, 95, 97, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Poster Hero */
+    .hero {
+      position: relative;
+      padding: 40px 32px 32px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(235, 178, 108, 0.28) 0%, rgba(235, 178, 108, 0) 45%),
+        radial-gradient(circle at 12% 88%, rgba(45, 129, 128, 0.18) 0%, rgba(45, 129, 128, 0) 52%),
+        linear-gradient(180deg, #1b4f52 0%, #246365 58%, #2e716d 100%);
+      color: #faf6ee;
+      overflow: hidden;
+    }
+
+    .hero-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 246, 238, 0.35);
+      background: rgba(250, 246, 238, 0.1);
+      color: #f8e8ce;
+    }
+
+    .sanfei {
+      font-size: 12px;
+      color: rgba(250, 246, 238, 0.84);
+      letter-spacing: 0.06em;
+    }
+
+    .hero h1 {
+      font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+      font-size: 32px;
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fffdf8;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 .year-tag {
+      display: block;
+      font-size: 17px;
+      font-weight: 500;
+      color: #f4d3a4;
+      margin-top: 4px;
+      letter-spacing: 0.14em;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: rgba(250, 246, 238, 0.88);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: rgba(255, 252, 245, 0.12);
+      border: 1px solid rgba(255, 252, 245, 0.22);
+      border-radius: 14px;
+      padding: 11px 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: #f4d3a4;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fffdf8;
+      line-height: 1.35;
+    }
+
+    .meta-note {
+      font-size: 11px;
+      color: rgba(250, 246, 238, 0.78);
+      margin-top: 2px;
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 28px 32px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--lake);
+      letter-spacing: 0.05em;
+    }
+
+    .sec-title::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--sun), var(--lake));
+    }
+
+    .sec-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Letter */
+    .salutation {
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--lake);
+      margin-bottom: 12px;
+    }
+
+    .letter p {
+      font-size: 14.5px;
+      line-height: 1.92;
+      color: var(--ink);
+      text-align: justify;
+      text-indent: 2em;
+      margin-bottom: 14px;
+    }
+
+    .letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-quote {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sun-soft) 0%, var(--lake-soft) 100%);
+      border-left: 3px solid var(--sun);
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 14.5px;
+      color: var(--lake);
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* Agenda */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .agenda-item {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .agenda-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sun);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .agenda-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .agenda-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Games */
+    .games-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-item {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .game-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .game-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .game-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lake);
+      background: var(--lake-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .game-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .game-chip {
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--paper-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .game-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .game-item[data-open="true"] .arrow {
+      transform: rotate(180deg);
+    }
+
+    .game-content {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .game-item[data-open="true"] .game-content {
+      display: block;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 10px 0 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .game-meta strong {
+      color: var(--lake);
+    }
+
+    .game-rules {
+      padding-left: 18px;
+      margin-bottom: 9px;
+      line-height: 1.65;
+      font-size: 12.5px;
+    }
+
+    .game-rules li {
+      margin-bottom: 3px;
+    }
+
+    .game-win {
+      background: var(--lake-soft);
+      color: var(--lake);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .tips-box {
+      margin-top: 14px;
+      background: var(--sun-soft);
+      border: 1px solid rgba(200, 123, 57, 0.28);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 12.5px;
+      color: #6b421b;
+      line-height: 1.75;
+    }
+
+    .tips-box strong {
+      color: #9c5314;
+    }
+
+    /* RSVP Live Sync Section */
+    .sync-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--lake-soft);
+      color: var(--lake);
+      font-weight: 600;
+    }
+    .sync-badge.local {
+      background: var(--sun-soft);
+      color: #9c5314;
+    }
+
+    .rsvp-form {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .external-form-card {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .external-form-info {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .external-form-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .external-form-info p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .external-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .external-form-btn {
+      display: inline-block;
+      background: var(--lake);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .external-form-btn:hover {
+      background: #17494b;
+    }
+
+    .external-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(31, 95, 97, 0.28);
+      background: var(--paper);
+      color: var(--lake);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .external-copy-btn:hover {
+      background: var(--lake-soft);
+    }
+
+    .qr-box {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .qr-svg {
+      width: 136px;
+      height: 136px;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 11px;
+      color: var(--lake);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--lake);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid rgba(31, 95, 97, 0.24);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--lake);
+      background: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .submit-btn {
+      appearance: none;
+      border: none;
+      background: var(--lake);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: #17494b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--lake);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .board-box {
+      margin-top: 12px;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .board-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lake);
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid rgba(31, 95, 97, 0.22);
+      background: var(--paper);
+      color: var(--lake);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .mini-btn:hover {
+      background: var(--lake-soft);
+    }
+
+    .rsvp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rsvp-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--paper);
+      font-size: 12.5px;
+    }
+
+    .rsvp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rsvp-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badge-yes {
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--lake-soft);
+      color: var(--lake);
+      font-weight: 600;
+    }
+
+    .badge-maybe {
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--sun-soft);
+      color: #9c5314;
+      font-weight: 600;
+    }
+
+    .badge-no {
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #eceae4;
+      color: #6b7275;
+    }
+
+    .program-pill {
+      font-size: 12px;
+      color: #9c5314;
+      background: var(--sun-soft);
+      padding: 2px 9px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .rsvp-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .empty-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 24px 32px 30px;
+      background: linear-gradient(180deg, #f6f0e4 0%, #efe7d8 100%);
+      text-align: center;
+    }
+
+    .footer-main {
+      font-family: "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--lake);
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .stamp {
+      display: inline-block;
+      border: 1px solid rgba(31, 95, 97, 0.32);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 12px;
+      color: var(--lake);
+      letter-spacing: 0.1em;
+      background: rgba(255, 253, 248, 0.7);
+    }
+
+    /* Poster export mode hides interactive controls & RSVP form cleanly */
+    body.poster-mode {
+      background: #f5f0e6;
+      padding: 16px;
+    }
+    body.poster-mode .toolbar,
+    body.poster-mode .arrow,
+    body.poster-mode #builtinRsvpWrap,
+    body.poster-mode .external-btn-row {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding: 30px 20px 24px; }
+      .hero h1 { font-size: 26px; }
+      .section { padding: 22px 20px; }
+      .footer { padding: 22px 20px 26px; }
+      .meta-grid,
+      .agenda-grid,
+      .form-row { grid-template-columns: 1fr; }
+      .game-right span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="toggleAllBtn" type="button">展开全部游戏规则</button>
+    <button id="copyBtn" type="button" class="primary">复制微信邀请文案</button>
+  </div>
+
+  <main class="card" id="inviteCard">
+    <!-- Hero -->
+    <header class="hero">
+      <svg class="hero-svg" viewBox="0 0 560 320" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="482" cy="54" r="56" fill="rgba(247, 206, 139, 0.16)" />
+        <circle cx="482" cy="54" r="30" fill="rgba(247, 206, 139, 0.22)" />
+        <path d="M342,36 L378,36 C388,36 388,52 378,52 L358,52 C348,52 348,68 358,68 L404,68 C414,68 414,84 404,84 L382,84 L382,102 L438,102" fill="none" stroke="rgba(250, 232, 198, 0.28)" stroke-width="1.6" />
+        <circle cx="342" cy="36" r="3" fill="rgba(250, 232, 198, 0.45)" />
+        <circle cx="438" cy="102" r="3" fill="rgba(250, 232, 198, 0.45)" />
+        <path d="M452,78 A18,18 0 0,1 452,114" fill="none" stroke="rgba(250, 232, 198, 0.24)" stroke-width="1.3" />
+        <path d="M463,70 A28,28 0 0,1 463,122" fill="none" stroke="rgba(250, 232, 198, 0.18)" stroke-width="1.1" />
+        <path d="M0,268 C95,244 195,290 305,262 C410,236 485,278 560,255" fill="none" stroke="rgba(255, 250, 240, 0.18)" stroke-width="1.5" />
+        <path d="M0,288 C115,264 215,305 330,278 C435,254 495,292 560,274" fill="none" stroke="rgba(255, 250, 240, 0.12)" stroke-width="1.2" stroke-dasharray="5 5" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="eyebrow-row">
+          <span class="pill">INVITATION · 电子邀请卡</span>
+          <span class="sanfei">非官方 · 非正式 · 非强制 · AA 制</span>
+        </div>
+
+        <h1>
+          “牛马手艺人”
+          <span class="year-tag">2026 年度团建</span>
+        </h1>
+        <p class="hero-sub">把紧绷交给湖风，把松弛还给自己 —— 邀你共赴松山湖冬日午后</p>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">🗓 时间</div>
+            <div class="meta-val">2027.01.14 下午</div>
+            <div class="meta-note">周四 · 具体时间待定</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">📍 地点</div>
+            <div class="meta-val">松山湖公园</div>
+            <div class="meta-note">具体草坪点位待定</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">🌿 环节与费用</div>
+            <div class="meta-val">野餐 · 表演 · 游戏</div>
+            <div class="meta-note">AA 制 · 傍晚可能晚餐</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Letter -->
+    <section class="section letter">
+      <div class="salutation">致并肩走过 2026 的每一位同伴：</div>
+      <p>
+        过去一年，我们的科研生活更像一场起落不定的潮汐：有时风平浪静、进展迟迟不肯抬头，有时浪头骤起、一切又猝不及防地扑面而来。外部节奏越卷越快，心里却常常泛起说不出的疲惫。我们在推倒重来的深夜里自我较劲，在字斟句酌的修改间屏息等待，也渐渐学会在不确定里稳住呼吸，把那些看似沉默的日夜，一寸寸熬成自己的底气。直到某个寻常的午后或凌晨，一封期待已久的回信、一次豁然开朗的突破，像退潮后留在岸边的微光，安静却笃定地照亮这座南方城市的海岸线。
+      </p>
+      <p>
+        于是今年，我们再次赴约，用一场属于“牛马手艺人”的年末团建，为 2026 落下温柔的句点，替 2027 推开一扇透风的窗。它依然是非官方、非正式、非强制的“三非”聚会：不聊进度，不谈排名，不端架子；可以畅聊大笑，也可以安静放空，不必时刻营业，不必强打精神。这里没有连环的 deadline，没有改不完的手稿和 revision，也没有必须秒回的红点消息；只有清朗的湖风、温暖的冬阳、柔软的草地、卸下铠甲的你我，以及随时为彼此响起的热烈掌声。在拉丁词源里，“同伴”（companion）的本意是“一起分享面包的人”。愿我们在这一天，把紧绷交给湖风，把松弛还给自己；把这一年的起落轻轻放下，把对新年的祝福热烈举起——愿我们永远是一起分享烟火、并肩渡海的同伴。
+      </p>
+      <div class="highlight-quote">
+        “愿我们永远是一起分享烟火、并肩渡海的同伴。”
+      </div>
+    </section>
+
+    <!-- Afternoon Flow -->
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">午后赴约指南</h2>
+        <span class="sec-sub">其他细节待定 · 确定后群内同步</span>
+      </div>
+      <div class="agenda-grid">
+        <div class="agenda-item">
+          <div class="agenda-tag">01 · PICNIC</div>
+          <div class="agenda-name">公园草坪野餐</div>
+          <div class="agenda-desc">在松山湖找一片晒得到暖阳的草地，铺开野餐垫，分享零食、饮料与闲话。</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-tag">02 · SHOWTIME</div>
+          <div class="agenda-name">自主才艺表演</div>
+          <div class="agenda-desc">全凭兴致自由登场，唱歌演奏讲段子都欢迎，专心当气氛组也同样快乐。</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-tag">03 · GAMES</div>
+          <div class="agenda-name">六大互动小游戏</div>
+          <div class="agenda-desc">从比划画画、互坑挑战到卧底推理与听歌识曲，轻松破冰、笑声不断。</div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-tag">04 · BONUS</div>
+          <div class="agenda-name">傍晚惊喜晚餐（待定）</div>
+          <div class="agenda-desc">下午玩得尽兴，傍晚或许再续一场热气腾腾的晚餐，具体安排视大家兴致而定。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">团建小游戏清单</h2>
+        <span class="sec-sub">共 6 项 · 轻松参与</span>
+      </div>
+      <div class="games-grid" id="gamesContainer"></div>
+      <div class="tips-box">
+        <strong>📌 赴约小贴士：</strong><br />
+        1. <strong>费用说明（AA 制）</strong>：本次为自发组织的“三非”聚会，野餐物资采购及（如安排的）晚餐费用实行 <strong>AA 制</strong>，丰俭由人、按实际参与情况透明分摊；<br />
+        2. 化妆的伙伴完全不用担心花妆，游戏三「不要做挑战」已准备了白纸和夹子夹头发替代头带红绳，玩完夹子还能分给大家；<br />
+        3. 具体集合时间、公园点位与晚餐细节待定，确定后第一时间在群里同步。
+      </div>
+    </section>
+
+    <!-- Live Sync RSVP & Talent Show Section -->
+    <section class="section" id="rsvpSection">
+      <div class="sec-head">
+        <h2 class="sec-title">赴约回执 & 节目报名</h2>
+        <span class="sync-badge" id="syncBadge">正在连接同步服务…</span>
+      </div>
+
+      <!-- 在线问卷与微信扫码卡片 -->
+      <div id="externalFormCard" class="external-form-card hidden">
+        <div class="external-form-info">
+          <h3>在线登记：是否参加 &amp; 节目报名</h3>
+          <p>请填写是否出席本次团建、是否参与才艺表演以及准备表演的节目名称，所有信息将实时汇总同步。手机可直接点击按钮跳转，电脑端推荐微信扫描右侧二维码。</p>
+          <div class="external-btn-row">
+            <a id="externalFormLink" class="external-form-btn" href="https://dcwjxcx.com/web/jump-mp-dcwj.html?id=Kmqsio71hW0l9uoM66A1" target="_blank" rel="noopener">立即填写赴约问卷 →</a>
+            <button id="copyFormUrlBtn" type="button" class="external-copy-btn">复制问卷链接</button>
+          </div>
+        </div>
+        <div class="qr-box">
+          <svg class="qr-svg" aria-label="问卷二维码" xmlns="http://www.w3.org/2000/svg" width="172" height="172" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h43v43h-43z"/><path class="qrline" stroke="#1f5f61" d="M3 3.5h7m2 0h3m2 0h4m1 0h2m1 0h2m6 0h7m-37 1h1m5 0h1m1 0h2m1 0h2m3 0h3m1 0h2m1 0h4m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m4 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h2m2 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h5m6 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h3m2 0h1m1 0h1m8 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h4m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m-27 1h1m5 0h1m1 0h1m3 0h1m3 0h1m4 0h1m1 0h4m1 0h3m2 0h3m-36 1h5m3 0h1m2 0h1m4 0h1m1 0h1m5 0h1m1 0h4m2 0h2m1 0h1m-36 1h2m1 0h4m2 0h1m2 0h1m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h4m2 0h2m-36 1h1m1 0h3m4 0h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m-36 1h3m2 0h6m1 0h1m1 0h1m4 0h1m2 0h2m5 0h2m1 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h4m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m-36 1h2m4 0h4m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h10m2 0h1m-37 1h3m1 0h1m4 0h1m2 0h1m8 0h4m2 0h3m1 0h1m1 0h2m1 0h1m-35 1h1m3 0h2m4 0h1m1 0h1m3 0h5m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m-37 1h1m2 0h1m3 0h2m1 0h4m2 0h2m3 0h1m2 0h2m1 0h3m1 0h1m2 0h2m-34 1h1m3 0h2m1 0h2m5 0h1m1 0h2m1 0h1m1 0h1m3 0h4m1 0h1m3 0h1m-36 1h3m3 0h2m1 0h1m1 0h5m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m-36 1h4m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m3 0h1m1 0h4m1 0h2m1 0h3m-34 1h2m4 0h1m3 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m-35 1h4m1 0h2m2 0h1m4 0h4m3 0h1m4 0h2m2 0h4m1 0h2m-36 1h1m2 0h2m2 0h1m2 0h1m1 0h2m1 0h3m3 0h1m3 0h1m2 0h5m1 0h2m-37 1h1m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h5m2 0h1m3 0h2m3 0h1m-36 1h1m2 0h1m1 0h1m3 0h1m3 0h2m2 0h2m1 0h1m1 0h6m3 0h1m1 0h2m-35 1h1m1 0h2m2 0h4m1 0h2m2 0h3m1 0h1m1 0h1m4 0h7m2 0h2m-37 1h1m2 0h2m4 0h5m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h5m-37 1h1m1 0h1m1 0h3m2 0h7m1 0h1m1 0h2m3 0h2m1 0h6m1 0h1m1 0h1m-29 1h3m1 0h5m1 0h4m1 0h1m3 0h2m3 0h1m-33 1h7m2 0h2m4 0h5m3 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h2m2 0h1m3 0h2m1 0h1m3 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h5m1 0h2m1 0h6m1 0h2m-36 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m2 0h3m2 0h1m3 0h2m3 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m3 0h2m3 0h1m1 0h3m1 0h5m6 0h2m-37 1h1m5 0h1m3 0h3m2 0h2m1 0h1m3 0h2m2 0h2m4 0h2m2 0h1m-37 1h7m1 0h1m1 0h3m1 0h1m4 0h2m2 0h1m4 0h4m4 0h1"/></g></svg>
+          <span class="qr-caption">微信扫一扫填写问卷</span>
+        </div>
+      </div>
+
+      <div id="builtinRsvpWrap">
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="fName">你的名字 / 昵称 *</label>
+              <input id="fName" type="text" required maxlength="30" placeholder="例如：小张" />
+            </div>
+            <div class="field">
+              <label for="fAttend">是否参加本次团建 *</label>
+              <select id="fAttend">
+                <option value="确定参加">确定参加</option>
+                <option value="待定">时间待定，尽量来</option>
+                <option value="遗憾缺席">遗憾缺席</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fPerform">是否报名表演节目 *</label>
+              <select id="fPerform">
+                <option value="否">暂不表演，专心当气氛组</option>
+                <option value="是">报名表演节目！</option>
+              </select>
+            </div>
+            <div class="field hidden" id="programField">
+              <label for="fProgram">准备表演什么节目 *</label>
+              <input id="fProgram" type="text" maxlength="60" placeholder="例如：吉他弹唱《晴天》/ 脱口秀" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fNote">备注（选填：是否参加晚餐 / 想吃的零食 / 想点什么歌）</label>
+            <input id="fNote" type="text" maxlength="100" placeholder="例如：傍晚可以一起吃晚饭，想听周杰伦～" />
+          </div>
+
+          <div class="form-actions">
+            <span class="status-msg" id="formStatus">同名再次提交将自动更新你的回执</span>
+            <button type="submit" class="submit-btn" id="submitBtn">提交并同步</button>
+          </div>
+        </form>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="statYes">0</div>
+            <div class="stat-label">确定参加</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statMaybe">0</div>
+            <div class="stat-label">待定观望</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statShows">0</div>
+            <div class="stat-label">已报节目</div>
+          </div>
+        </div>
+
+        <div class="board-box" id="showBoard">
+          <div class="board-head">
+            <span class="board-title">🎤 已报名节目单</span>
+          </div>
+          <div id="showList" class="rsvp-list">
+            <div class="empty-hint">还没有人报名节目，等你来开场～</div>
+          </div>
+        </div>
+
+        <div class="board-box">
+          <div class="board-head">
+            <span class="board-title">📋 实时回执名单</span>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn" id="refreshBtn">刷新</button>
+              <button type="button" class="mini-btn" id="exportBtn">导出表格</button>
+            </div>
+          </div>
+          <div id="rsvpList" class="rsvp-list">
+            <div class="empty-hint">暂无回执记录，来做第一个报名的伙伴吧～</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-main">不必盛装，不必内耗，带着好心情和好胃口来就好</div>
+      <div class="footer-sub" id="footerSub">欢迎填写上方回执或在群里接龙，随时丢来你喜欢的公园、零食或歌单点子～</div>
+      <span class="stamp">2027.01.14 · 松山湖见</span>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * ========== 在线多人同步配置（挂到 GitHub Pages 时按需选填其一）==========
+     * 方式 1（推荐）：填入部署好的 Cloudflare Worker / 后端 API 地址，如 "https://your-worker.workers.dev"
+     * 方式 2：填入免费 Supabase 项目的 URL 和 anon public key（零后端，GitHub Pages 直接实时同步）
+     * 方式 3（最省心）：填入腾讯问卷 / 飞书多维表格收集链接，页面报名区会自动变成跳转按钮
+     * 都不填时：运行本机/服务器 server.py 自动走同源 /api/rsvps；纯静态打开时降级为本地演示
+     */
+    const SYNC_CONFIG = {
+      apiBase: '',         // 例：'https://invite-rsvp.yourname.workers.dev'（末尾不带斜杠）
+      supabaseUrl: '',     // 例：'https://xxxxx.supabase.co'
+      supabaseAnonKey: '', // 例：'eyJhbGciOi...'
+      formUrl: 'https://dcwjxcx.com/web/jump-mp-dcwj.html?id=Kmqsio71hW0l9uoM66A1'
+    };
+
+    const games = [
+      {
+        num: '游戏一',
+        name: '你划我猜',
+        tag: '肢体比划',
+        people: '每组 5 人（2 组依次进行）',
+        time: '约 11 分钟',
+        tools: '猜词卡（你比我猜小程序）',
+        rules: [
+          '每组选 1 人比划、4 人猜词，比划者全程不可说话、做口型或手势提示。',
+          '猜词者背对裁判，比划者看词用肢体语言提示，猜不出可跳过。',
+          '每组 4.5 分钟，答对题目多的小组获胜；平局加赛 2 题比用时。'
+        ],
+        win: '规定时间内答对更多者胜；平局加赛 2 题，用时更短者胜。'
+      },
+      {
+        num: '游戏二',
+        name: '传递画画',
+        tag: '灵魂画手',
+        people: '每组 4 人（2 组依次进行）',
+        time: '约 15 分钟',
+        tools: '空白画纸、马克笔多支',
+        rules: [
+          '每组 4 人排成一列，第 1 人抽词作画并给第 2 人看 5 秒，其余人背对裁判不可偷看交流。',
+          '后续每人仅能根据前一人画作继续临摹传递，第 4 人猜出原词语。',
+          '全程不可说话、提示或拖延，违规该组总时长加扣 50 分。'
+        ],
+        win: '猜出答案直接获胜；均猜出比用时，均未猜出可加赛。'
+      },
+      {
+        num: '游戏三',
+        name: '不要做挑战',
+        tag: '全员互坑',
+        people: '8 人一起进行',
+        time: '15–20 分钟',
+        tools: '不要做挑战卡牌（含头带红绳、白板笔）、白纸、夹子',
+        rules: [
+          '每人抽 1 张违禁词卡牌戴在头上（自己不可看；化妆伙伴可用白纸+发夹夹头发防花妆）。',
+          '全员自由聊天，努力引导别人做出头顶卡牌上的违禁词。',
+          '做了违禁词或猜中自己的违禁词都需换卡（每张卡最多猜 3 次，每人最多 3 张）。'
+        ],
+        win: '触发违禁词扣 1 分，猜对自己违禁词加 1 分；积分前四名获胜。'
+      },
+      {
+        num: '游戏四',
+        name: '传递猜歌',
+        tag: '魔性哼唱',
+        people: '每组 4 人（2 组依次进行）',
+        time: '约 12 分钟',
+        tools: '耳机、8 张印有歌词的纸',
+        rules: [
+          '全员戴耳机听同一首干扰音乐，首位玩家听目标旋律后，用干扰歌歌词把旋律哼给下一人。',
+          '传递时哼唱者不能摘耳机，听的人可摘耳机，但后面继续传递时需重新戴上。',
+          '依次传到最后一人，根据哼唱猜出目标旋律歌名。'
+        ],
+        win: '猜出答案直接获胜；均猜出比用时，均未猜出可加赛。'
+      },
+      {
+        num: '游戏五',
+        name: '谁是卧底',
+        tag: '脑力推理',
+        people: '7 人一起进行（5 平民 + 1 卧底 + 1 白板）',
+        time: '约 10 分钟',
+        tools: '7 张白纸、马克笔',
+        rules: [
+          '每人抽纸后排成一列，依次描述抽到的词，全员描述完后集体投票。',
+          '票数最高者出局且不公布身份，继续下一轮描述与投票。'
+        ],
+        win: '最后剩 3 人时仍有卧底/白板则卧底与白板赢；二者提前出局则 5 名平民赢。'
+      },
+      {
+        num: '游戏六',
+        name: '听歌识曲',
+        tag: '音乐抢答',
+        people: '全员分 2 组（每组 4–5 人）',
+        time: '约 12–15 分钟',
+        tools: '便携蓝牙音箱（或手机外放）、15–20 首精选歌单、计分纸笔',
+        rules: [
+          '主持人播放歌曲前奏片段（10–15 秒），音乐响起即可举手或喊队名抢答，5 秒内说出完整歌名。',
+          '答错机会转交对方小组；若前奏均未猜出，继续播副歌或给歌手/年代提示后重新抢答。',
+          '歌单内埋 2–3 首“彩蛋曲目”（课题组常听或童年回忆金曲），答对双倍积分或触发全员合唱；禁用手机识曲。'
+        ],
+        win: '普通题积 1 分、彩蛋题积 2 分，总分高者获胜；平分加赛 1 首“一秒听前奏”决胜。'
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const isPoster = params.get('poster') === '1';
+    if (isPoster) {
+      document.body.classList.add('poster-mode');
+      document.getElementById('footerSub').textContent = '长按或扫描上方二维码即可填写回执与节目报名，我们在松山湖等你～';
+    }
+
+    const container = document.getElementById('gamesContainer');
+    games.forEach((g) => {
+      const el = document.createElement('div');
+      el.className = 'game-item';
+      el.dataset.open = isPoster ? 'true' : 'false';
+      el.innerHTML = `
+        <button type="button" class="game-trigger">
+          <div class="game-left">
+            <span class="game-num">${g.num}</span>
+            <span class="game-title">${g.name}</span>
+            <span class="game-chip">${g.tag}</span>
+          </div>
+          <div class="game-right">
+            <span>${g.time}</span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </div>
+        </button>
+        <div class="game-content">
+          <div class="game-meta">
+            <span><strong>人数：</strong>${g.people}</span>
+            <span><strong>时长：</strong>${g.time}</span>
+            <span><strong>道具：</strong>${g.tools}</span>
+          </div>
+          <ol class="game-rules">
+            ${g.rules.map(r => `<li>${r}</li>`).join('')}
+          </ol>
+          <div class="game-win"><strong>赢家判定：</strong>${g.win}</div>
+        </div>
+      `;
+      el.querySelector('.game-trigger').addEventListener('click', () => {
+        el.dataset.open = el.dataset.open === 'true' ? 'false' : 'true';
+        syncToggle();
+      });
+      container.appendChild(el);
+    });
+
+    const toggleBtn = document.getElementById('toggleAllBtn');
+    function syncToggle() {
+      const items = [...document.querySelectorAll('.game-item')];
+      toggleBtn.textContent = items.every(i => i.dataset.open === 'true') ? '收起全部游戏规则' : '展开全部游戏规则';
+    }
+    toggleBtn.addEventListener('click', () => {
+      const items = [...document.querySelectorAll('.game-item')];
+      const openNext = !items.every(i => i.dataset.open === 'true');
+      items.forEach(i => i.dataset.open = openNext ? 'true' : 'false');
+      syncToggle();
+    });
+    syncToggle();
+
+    // ---------- RSVP Live Sync ----------
+    const fPerform = document.getElementById('fPerform');
+    const programField = document.getElementById('programField');
+    const fProgram = document.getElementById('fProgram');
+    const syncBadge = document.getElementById('syncBadge');
+    const formStatus = document.getElementById('formStatus');
+    const LOCAL_KEY = 'rsvp_2026_niuma_artisans';
+
+    let syncMode = 'local'; // 'api' | 'supabase' | 'external' | 'local'
+    let latestRecords = [];
+
+    fPerform.addEventListener('change', () => {
+      const show = fPerform.value === '是';
+      programField.classList.toggle('hidden', !show);
+      fProgram.required = show;
+      if (!show) fProgram.value = '';
+    });
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderRecords(records) {
+      latestRecords = records || [];
+      const yes = latestRecords.filter(r => r.attend === '确定参加').length;
+      const maybe = latestRecords.filter(r => r.attend === '待定').length;
+      const shows = latestRecords.filter(r => r.perform === '是' && r.program);
+
+      document.getElementById('statYes').textContent = yes;
+      document.getElementById('statMaybe').textContent = maybe;
+      document.getElementById('statShows').textContent = shows.length;
+
+      const showList = document.getElementById('showList');
+      if (!shows.length) {
+        showList.innerHTML = '<div class="empty-hint">还没有人报名节目，等你来开场～</div>';
+      } else {
+        showList.innerHTML = shows.map((r, i) => `
+          <div class="rsvp-row">
+            <div class="rsvp-top">
+              <span class="rsvp-name">${i + 1}. ${esc(r.program)}</span>
+              <span class="badge-maybe">表演者：${esc(r.name)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const rsvpList = document.getElementById('rsvpList');
+      if (!latestRecords.length) {
+        rsvpList.innerHTML = '<div class="empty-hint">暂无回执记录，来做第一个报名的伙伴吧～</div>';
+      } else {
+        rsvpList.innerHTML = latestRecords.map(r => {
+          const badgeClass = r.attend === '确定参加' ? 'badge-yes' : (r.attend === '待定' ? 'badge-maybe' : 'badge-no');
+          return `
+            <div class="rsvp-row">
+              <div class="rsvp-top">
+                <span class="rsvp-name">${esc(r.name)}</span>
+                <span class="${badgeClass}">${esc(r.attend)}</span>
+              </div>
+              <div>
+                ${r.perform === '是' && r.program
+                  ? `<span class="program-pill">🎤 表演节目：${esc(r.program)}</span>`
+                  : `<span class="rsvp-note">表演：暂不表演（气氛组）</span>`}
+              </div>
+              ${r.note ? `<div class="rsvp-note">备注：${esc(r.note)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function loadLocal() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch { return []; }
+    }
+    function saveLocal(list) {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    function apiEndpoint() {
+      return (SYNC_CONFIG.apiBase || '').replace(/\/$/, '') + '/api/rsvps';
+    }
+
+    async function fetchRecords() {
+      // Mode 3: external questionnaire link
+      if (SYNC_CONFIG.formUrl) {
+        syncMode = 'external';
+        syncBadge.textContent = '在线问卷同步中 ●';
+        syncBadge.classList.remove('local');
+        document.getElementById('builtinRsvpWrap').classList.add('hidden');
+        document.getElementById('externalFormCard').classList.remove('hidden');
+        document.getElementById('externalFormLink').href = SYNC_CONFIG.formUrl;
+        return;
+      }
+
+      // Mode 2: Supabase direct sync
+      if (SYNC_CONFIG.supabaseUrl && SYNC_CONFIG.supabaseAnonKey) {
+        try {
+          const url = `${SYNC_CONFIG.supabaseUrl.replace(/\/$/, '')}/rest/v1/rsvps?select=*&order=updated_at.desc`;
+          const res = await fetch(url, {
+            headers: {
+              apikey: SYNC_CONFIG.supabaseAnonKey,
+              Authorization: `Bearer ${SYNC_CONFIG.supabaseAnonKey}`
+            }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const rows = await res.json();
+          syncMode = 'supabase';
+          syncBadge.textContent = '云端实时同步中 ●';
+          syncBadge.classList.remove('local');
+          renderRecords(rows);
+          return;
+        } catch {
+          // fallback below
+        }
+      }
+
+      // Mode 1: Custom API base or same-origin server.py
+      if (SYNC_CONFIG.apiBase || location.protocol !== 'file:') {
+        try {
+          const res = await fetch(apiEndpoint(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          syncMode = 'api';
+          syncBadge.textContent = '在线实时同步中 ●';
+          syncBadge.classList.remove('local');
+          renderRecords(data.records || []);
+          return;
+        } catch {
+          // fallback below
+        }
+      }
+
+      syncMode = 'local';
+      syncBadge.textContent = '本地演示模式（配置同步后端后多人共享）';
+      syncBadge.classList.add('local');
+      renderRecords(loadLocal());
+    }
+
+    document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('fName').value.trim(),
+        attend: document.getElementById('fAttend').value,
+        perform: fPerform.value,
+        program: fPerform.value === '是' ? fProgram.value.trim() : '',
+        note: document.getElementById('fNote').value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      if (!payload.name) return;
+      if (payload.perform === '是' && !payload.program) {
+        formStatus.textContent = '请填写准备表演的节目名称哦～';
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '提交中…';
+
+      try {
+        if (syncMode === 'api') {
+          const res = await fetch(apiEndpoint(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || '提交失败');
+          renderRecords(data.records || []);
+          formStatus.textContent = `已实时同步 ${payload.name} 的回执 ✓`;
+        } else if (syncMode === 'supabase') {
+          const url = `${SYNC_CONFIG.supabaseUrl.replace(/\/$/, '')}/rest/v1/rsvps?on_conflict=name`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SYNC_CONFIG.supabaseAnonKey,
+              Authorization: `Bearer ${SYNC_CONFIG.supabaseAnonKey}`,
+              Prefer: 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('云端写入失败');
+          await fetchRecords();
+          formStatus.textContent = `已云端实时同步 ${payload.name} 的回执 ✓`;
+        } else {
+          const list = loadLocal();
+          const idx = list.findIndex(r => r.name === payload.name);
+          if (idx >= 0) list[idx] = payload;
+          else list.unshift(payload);
+          saveLocal(list);
+          renderRecords(list);
+          formStatus.textContent = `已本地记录 ${payload.name} 的回执（配置同步后端后即可多人共享）`;
+        }
+      } catch (err) {
+        formStatus.textContent = '提交失败：' + err.message;
+      }
+
+      btn.disabled = false;
+      btn.textContent = '提交并同步';
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchRecords);
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const headers = ['姓名', '是否参加', '是否表演节目', '表演节目名称', '备注'];
+      const rows = latestRecords.map(r => [r.name, r.attend, r.perform, r.program || '', r.note || '']);
+      const csvLines = [headers, ...rows].map(row =>
+        row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')
+      );
+      const blob = new Blob(['\ufeff' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '牛马手艺人2026团建报名统计.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    if (SYNC_CONFIG.formUrl) {
+      fetchRecords();
+    } else if (!isPoster) {
+      fetchRecords();
+      if (location.protocol !== 'file:' && !SYNC_CONFIG.formUrl) {
+        setInterval(() => {
+          if (syncMode === 'api' || syncMode === 'supabase') fetchRecords();
+        }, 15000);
+      }
+    }
+
+    const copyFormUrlBtn = document.getElementById('copyFormUrlBtn');
+    if (copyFormUrlBtn) {
+      copyFormUrlBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('https://dcwjxcx.com/web/jump-mp-dcwj.html?id=Kmqsio71hW0l9uoM66A1');
+          copyFormUrlBtn.textContent = '已复制链接 ✓';
+          setTimeout(() => copyFormUrlBtn.textContent = '复制问卷链接', 2000);
+        } catch {
+          copyFormUrlBtn.textContent = '请长按或右键复制';
+          setTimeout(() => copyFormUrlBtn.textContent = '复制问卷链接', 2000);
+        }
+      });
+    }
+
+    // ---------- WeChat Copy ----------
+    const wechatText = `💌 诚挚邀请｜“牛马手艺人”2026 年度团建
+
+致并肩走过 2026 的每一位伙伴：
+
+过去一年，我们的科研生活更像一场起落不定的潮汐：有时风平浪静、进展迟迟不肯抬头，有时浪头骤起、一切又猝不及防地扑面而来。外部节奏越卷越快，心里却常常泛起说不出的疲惫。我们在推倒重来的深夜里自我较劲，在字斟句酌的修改间屏息等待，也渐渐学会在不确定里稳住呼吸，把那些看似沉默的日夜，一寸寸熬成自己的底气。直到某个寻常的午后或凌晨，一封期待已久的回信、一次豁然开朗的突破，像退潮后留在岸边的微光，安静却笃定地照亮这座南方城市的海岸线。
+
+于是今年，我们再次赴约，用一场属于“牛马手艺人”的年末团建，为 2026 落下温柔的句点，替 2027 推开一扇透风的窗。它依然是非官方、非正式、非强制的“三非”聚会：不聊进度，不谈排名，不端架子；可以畅聊大笑，也可以安静放空，不必时刻营业，不必强打精神。这里没有连环的 deadline，没有改不完的手稿和 revision，也没有必须秒回的红点消息；只有清朗的湖风、温暖的冬阳、柔软的草地、卸下铠甲的你我，以及随时为彼此响起的热烈掌声。在拉丁词源里，“同伴”（companion）的本意是“一起分享面包的人”。愿我们在这一天，把紧绷交给湖风，把松弛还给自己；把这一年的起落轻轻放下，把对新年的祝福热烈举起——愿我们永远是一起分享烟火、并肩渡海的同伴。
+
+—————— ✦ 赴约指南 ✦ ——————
+
+🗓 时间｜2027 年 1 月 14 日（周四）下午（具体时间待定）
+📍 地点｜松山湖（具体公园点位待定）
+💰 费用｜本次聚会实行 AA 制，野餐采购及（如安排的）晚餐费用按参与情况透明分摊
+🧺 环节｜
+· 公园草坪野餐，晒太阳、吃东西、聊闲天
+· 自主参与才艺表演（纯自愿，不强求）
+· 六大精选小游戏：你划我猜 / 传递画画 / 不要做挑战 / 传递猜歌 / 谁是卧底 / 听歌识曲
+· 傍晚视大家兴致，可能再续一场热气腾腾的晚餐
+📋 细节｜待定，确定后第一时间同步～
+
+———————————————————
+
+不必盛装，不必内耗，带着好心情和好胃口来就好。
+📝 赴约回执 & 节目报名问卷：https://dcwjxcx.com/web/jump-mp-dcwj.html?id=Kmqsio71hW0l9uoM66A1\n欢迎点击问卷登记是否参加及节目名称，我们在松山湖的湖风里等你 🌿✨`;
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('copyBtn');
+      try {
+        await navigator.clipboard.writeText(wechatText);
+        btn.textContent = '已复制，去微信粘贴吧 ✓';
+        setTimeout(() => btn.textContent = '复制微信邀请文案', 2200);
+      } catch {
+        btn.textContent = '复制失败，请手动选中文本';
+        setTimeout(() => btn.textContent = '复制微信邀请文案', 2200);
+      }
+    });
+  </script>
+</body>
+</html>
